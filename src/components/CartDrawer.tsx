@@ -71,13 +71,13 @@ export function CartDrawer() {
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <div className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            <h2 className="text-base font-bold tracking-tight text-gray-900">
               Your Cart
             </h2>
             {totalQuantity > 0 && (
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-gray-400">
                 {totalQuantity} item{totalQuantity !== 1 ? 's' : ''}
               </p>
             )}
@@ -87,7 +87,7 @@ export function CartDrawer() {
             type="button"
             onClick={closeCart}
             aria-label="Close cart"
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+            className="flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
           >
             <svg
               className="h-5 w-5"
@@ -103,13 +103,13 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto px-5">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full gap-3 text-center py-16">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-slate-100 text-3xl">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 text-3xl">
                 🛒
               </div>
-              <p className="text-base font-medium text-slate-700">
+              <p className="text-sm font-semibold text-gray-800">
                 Your cart is empty
               </p>
-              <p className="text-sm text-slate-400">
+              <p className="text-xs text-gray-400">
                 Add products to get started
               </p>
             </div>
@@ -120,17 +120,17 @@ export function CartDrawer() {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="border-t border-slate-200 px-5 py-5 space-y-4">
+          <div className="border-t border-gray-200 px-5 py-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium text-slate-500">Subtotal</span>
-              <span className="text-xl font-bold text-slate-900">
+              <span className="text-sm text-gray-500">Subtotal</span>
+              <span className="text-lg font-bold text-gray-900">
                 {formatPrice(totalPrice)}
               </span>
             </div>
             <button
               type="button"
               onClick={() => setCheckoutOpen(true)}
-              className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 transition-colors"
+              className="w-full rounded-md bg-gray-900 py-3 text-sm font-semibold text-white hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 transition-colors"
             >
               Checkout
             </button>

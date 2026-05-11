@@ -3,7 +3,7 @@ export interface Product {
   name: string;
   price: number;
   category: string;
-  emoji: string;
+  image: string;
 }
 
 export interface CartItem {

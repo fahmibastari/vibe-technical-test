@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useState, useCallback } from 'react';
 import { useCart } from '../hooks/useCart';
 import type { UseCartReturn } from '../hooks/useCart';
 
@@ -14,8 +14,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const cart = useCart();
   const [isOpen, setIsOpen] = useState(false);
 
-  const openCart = () => setIsOpen(true);
-  const closeCart = () => setIsOpen(false);
+  const openCart = useCallback(() => setIsOpen(true), []);
+  const closeCart = useCallback(() => setIsOpen(false), []);
 
   return (
     <CartContext.Provider value={{ ...cart, isOpen, openCart, closeCart }}>

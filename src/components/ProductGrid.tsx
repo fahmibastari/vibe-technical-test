@@ -7,13 +7,13 @@ import { EmptyState } from './EmptyState';
 
 interface ProductGridProps {
   search: string;
+  activeCategory: string;
 }
 
-export function ProductGrid({ search }: ProductGridProps) {
+export function ProductGrid({ search, activeCategory }: ProductGridProps) {
   const [isLoading, setIsLoading] = useState(true);
   const debouncedSearch = useDebounce(search, 250);
 
-  // Simulate 1.5s initial load
   useEffect(() => {
     const timer = setTimeout(() => setIsLoading(false), 1500);
     return () => clearTimeout(timer);
@@ -21,18 +21,19 @@ export function ProductGrid({ search }: ProductGridProps) {
 
   const filtered = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase();
-    if (!q) return PRODUCTS;
-    return PRODUCTS.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q)
-    );
-  }, [debouncedSearch]);
+    return PRODUCTS.filter((p) => {
+      const matchesCategory =
+        activeCategory === 'All' || p.category === activeCategory;
+      const matchesSearch =
+        !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }, [debouncedSearch, activeCategory]);
 
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {Array.from({ length: 8 }).map((_, i) => (
+      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        {Array.from({ length: 10 }).map((_, i) => (
           <ProductSkeleton key={i} />
         ))}
       </div>
@@ -41,16 +42,14 @@ export function ProductGrid({ search }: ProductGridProps) {
 
   return (
     <>
-      {debouncedSearch && (
-        <p className="mb-4 text-sm text-slate-500">
-          {filtered.length === 0
-            ? 'No results'
-            : `${filtered.length} result${filtered.length !== 1 ? 's' : ''} for "${debouncedSearch}"`}
+      {debouncedSearch && filtered.length > 0 && (
+        <p className="mb-4 text-xs text-gray-400">
+          {filtered.length} result{filtered.length !== 1 ? 's' : ''} for &ldquo;{debouncedSearch}&rdquo;
         </p>
       )}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
         {filtered.length === 0 ? (
-          <EmptyState query={debouncedSearch} />
+          <EmptyState query={debouncedSearch || activeCategory} />
         ) : (
           filtered.map((product) => (
             <ProductCard key={product.id} product={product} />

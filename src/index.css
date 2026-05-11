@@ -7,7 +7,7 @@
 /* Smooth scrollbar for the cart drawer */
 * {
   scrollbar-width: thin;
-  scrollbar-color: theme(--color-slate-200) transparent;
+  scrollbar-color: var(--color-slate-200, #e2e8f0) transparent;
 }
 
 *::-webkit-scrollbar {

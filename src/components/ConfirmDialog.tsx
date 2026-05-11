@@ -30,13 +30,7 @@ export function ConfirmDialog({
   useEffect(() => {
     if (open) {
       setTimeout(() => confirmRef.current?.focus(), 10);
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
   }, [open]);
 
   // Close on ESC
@@ -53,8 +47,8 @@ export function ConfirmDialog({
 
   const confirmClass =
     variant === 'danger'
-      ? 'bg-rose-600 hover:bg-rose-700 focus-visible:ring-rose-500 text-white'
-      : 'bg-indigo-600 hover:bg-indigo-700 focus-visible:ring-indigo-500 text-white';
+      ? 'bg-red-600 hover:bg-red-700 focus-visible:ring-red-400 text-white'
+      : 'bg-gray-900 hover:bg-gray-700 focus-visible:ring-gray-400 text-white';
 
   return createPortal(
     <div
@@ -70,7 +64,7 @@ export function ConfirmDialog({
       />
 
       {/* Panel */}
-      <div className="relative z-10 w-full max-w-sm rounded-2xl bg-white shadow-2xl ring-1 ring-slate-200 p-6">
+      <div className="relative z-10 w-full max-w-sm rounded-lg bg-white shadow-xl ring-1 ring-gray-200 p-6">
         <h2
           id="dialog-title"
           className="text-lg font-semibold text-slate-900 tracking-tight"
@@ -88,7 +82,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 disabled:opacity-50 transition-colors"
+            className="rounded-md px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 disabled:opacity-50 transition-colors"
           >
             {cancelLabel}
           </button>
@@ -97,7 +91,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`rounded-lg px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 disabled:opacity-70 transition-colors flex items-center gap-2 ${confirmClass}`}
+            className={`rounded-md px-4 py-2 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 disabled:opacity-70 transition-colors flex items-center gap-2 ${confirmClass}`}
           >
             {loading && (
               <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

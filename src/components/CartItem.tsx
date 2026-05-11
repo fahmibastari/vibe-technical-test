@@ -11,7 +11,7 @@ interface CartItemProps {
 }
 
 export function CartItem({ item }: CartItemProps) {
-  const { removeItem } = useCartContext();
+  const { removeItem, incrementQuantity, setQuantity } = useCartContext();
   const [confirmOpen, setConfirmOpen] = useState(false);
 
   function handleRemove() {
@@ -22,23 +22,29 @@ export function CartItem({ item }: CartItemProps) {
 
   return (
     <>
-      <div className="flex items-start gap-4 py-4 border-b border-slate-100 last:border-0">
-        {/* Emoji thumbnail */}
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-3xl select-none">
-          {item.product.emoji}
+      <div className="flex items-start gap-3 py-4 border-b border-gray-100 last:border-0">
+        {/* Product thumbnail */}
+        <div className="h-14 w-14 shrink-0 overflow-hidden bg-gray-100">
+          <img
+            src={item.product.image}
+            alt={item.product.name}
+            className="h-full w-full object-cover"
+          />
         </div>
 
-        <div className="flex flex-1 flex-col gap-1 min-w-0">
-          <p className="text-sm font-semibold text-slate-900 truncate">
+        <div className="flex flex-1 flex-col gap-0.5 min-w-0">
+          <p className="text-sm font-medium text-gray-900 truncate">
             {item.product.name}
           </p>
-          <p className="text-xs text-slate-400">{item.product.category}</p>
-          <div className="flex items-center justify-between gap-2 mt-1">
+          <p className="text-xs text-gray-400">{item.product.category}</p>
+          <div className="flex items-center justify-between gap-2 mt-2">
             <QuantityControl
-              productId={item.product.id}
               quantity={item.quantity}
+              onIncrement={() => incrementQuantity(item.product.id, 1)}
+              onDecrement={() => incrementQuantity(item.product.id, -1)}
+              onSetQuantity={(qty) => setQuantity(item.product.id, qty)}
             />
-            <p className="text-sm font-bold text-slate-900 shrink-0">
+            <p className="text-sm font-bold text-gray-900 shrink-0">
               {formatPrice(item.product.price * item.quantity)}
             </p>
           </div>
@@ -49,7 +55,7 @@ export function CartItem({ item }: CartItemProps) {
           type="button"
           onClick={() => setConfirmOpen(true)}
           aria-label={`Remove ${item.product.name}`}
-          className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-300 hover:bg-rose-50 hover:text-rose-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+          className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-gray-300 hover:bg-gray-100 hover:text-gray-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
         >
           <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
             <path
